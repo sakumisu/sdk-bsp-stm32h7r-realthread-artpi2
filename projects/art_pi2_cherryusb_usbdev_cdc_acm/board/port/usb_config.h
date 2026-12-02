@@ -283,7 +283,7 @@
  * in xxx32 chips, only pb14/pb15 can support dma mode, pa11/pa12 is not supported(only a few supports, but we ignore them)
 */
 // #define CONFIG_USB_DWC2_DMA_ENABLE
-#define CONFIG_USB_DWC2_DEV_DESC_DMA_ENABLE
+// #define CONFIG_USB_DWC2_DEV_DESC_DMA_ENABLE
 #define CONFIG_USB_DWC2_DEV_DMA_DESC_NUM 4
 
 /* ---------------- MUSB Configuration ---------------- */

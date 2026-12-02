@@ -151,10 +151,10 @@
 /* ================ USB HOST Stack Configuration ================== */
 
 #define CONFIG_USBHOST_MAX_RHPORTS          1
-#define CONFIG_USBHOST_MAX_EXTHUBS          1
+#define CONFIG_USBHOST_MAX_EXTHUBS          2
 #define CONFIG_USBHOST_MAX_EHPORTS          4
 #define CONFIG_USBHOST_MAX_INTERFACES       8
-#define CONFIG_USBHOST_MAX_INTF_ALTSETTINGS 8
+#define CONFIG_USBHOST_MAX_INTF_ALTSETTINGS 12
 #define CONFIG_USBHOST_MAX_ENDPOINTS        4
 
 #define CONFIG_USBHOST_MAX_SERIAL_CLASS  4
@@ -167,7 +167,7 @@
 #define CONFIG_USBHOST_DEV_NAMELEN 16
 
 #ifndef CONFIG_USBHOST_PSC_PRIO
-#define CONFIG_USBHOST_PSC_PRIO 0
+#define CONFIG_USBHOST_PSC_PRIO 29
 #endif
 #ifndef CONFIG_USBHOST_PSC_STACKSIZE
 #define CONFIG_USBHOST_PSC_STACKSIZE 2048
@@ -182,7 +182,7 @@
 
 /* Ep0 max transfer buffer */
 #ifndef CONFIG_USBHOST_REQUEST_BUFFER_LEN
-#define CONFIG_USBHOST_REQUEST_BUFFER_LEN 512
+#define CONFIG_USBHOST_REQUEST_BUFFER_LEN 4096
 #endif
 
 #ifndef CONFIG_USBHOST_CONTROL_TRANSFER_TIMEOUT
@@ -198,11 +198,11 @@
 #endif
 
 /* Host net thread configuration */
-#ifndef CONFIG_USBHOST_NET_THREAD_PRIO
-#define CONFIG_USBHOST_NET_THREAD_PRIO 20
+#ifndef CONFIG_USBHOST_NET_PRIO
+#define CONFIG_USBHOST_NET_PRIO 20
 #endif
-#ifndef CONFIG_USBHOST_NET_THREAD_STACKSIZE
-#define CONFIG_USBHOST_NET_THREAD_STACKSIZE 2048
+#ifndef CONFIG_USBHOST_NET_STACKSIZE
+#define CONFIG_USBHOST_NET_STACKSIZE 2048
 #endif
 
 /* This parameter affects usb performance, and depends on (TCP_WND)tcp eceive windows size,
@@ -258,6 +258,14 @@
 #endif
 #ifndef CONFIG_USBHOST_BLUETOOTH_RX_SIZE
 #define CONFIG_USBHOST_BLUETOOTH_RX_SIZE 2048
+#endif
+
+#ifndef CONFIG_USBHOST_LIBUSB_STACKSIZE
+#define CONFIG_USBHOST_LIBUSB_STACKSIZE 2048
+#endif
+
+#ifndef CONFIG_USBHOST_LIBUSB_PRIO
+#define CONFIG_USBHOST_LIBUSB_PRIO 10
 #endif
 
 /* ================ USB Device Port Configuration ================*/
@@ -328,5 +336,8 @@
 #ifndef usb_ramaddr2phyaddr
 #define usb_ramaddr2phyaddr(addr) (addr)
 #endif
+
+#define ATTR_FAST_RAM_SECTION
+#define CONFIG_USB_DWC2_ISO
 
 #endif
