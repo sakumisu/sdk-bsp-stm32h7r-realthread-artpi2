@@ -262,6 +262,9 @@
 
 /* LVGL: powerful and easy-to-use embedded GUI library */
 
+
+/* GD32EmbeddedUI demos require LVGL v8.3.11 */
+
 /* end of LVGL: powerful and easy-to-use embedded GUI library */
 
 /* u8g2: a monochrome graphic library */
@@ -308,22 +311,31 @@
 #define PKG_CHERRYUSB_HOST_CP210X
 #define PKG_CHERRYUSB_HOST_PL2303
 #define PKG_CHERRYUSB_HOST_GSM
-#define CONFIG_USBHOST_SERIAL
-#define CONFIG_USBHOST_PLATFORM_CDC_ECM
-#define CONFIG_USBHOST_PLATFORM_CDC_RNDIS
-#define CONFIG_USBHOST_PLATFORM_CDC_NCM
-#define CONFIG_USBHOST_PLATFORM_ASIX
-#define CONFIG_USBHOST_PLATFORM_RTL8152
+#define CONFIG_USBHOST_MAX_RHPORTS 1
+#define CONFIG_USBHOST_MAX_EXTHUBS 1
+#define CONFIG_USBHOST_MAX_EHPORTS 4
+#define CONFIG_USBHOST_MAX_INTERFACES 8
+#define CONFIG_USBHOST_MAX_INTF_ALTSETTINGS 10
+#define CONFIG_USBHOST_MAX_ENDPOINTS 4
+#define CONFIG_USBHOST_MAX_SERIAL_CLASS 4
+#define CONFIG_USBHOST_MAX_HID_CLASS 4
+#define CONFIG_USBHOST_MAX_MSC_CLASS 2
+#define CONFIG_USBHOST_MAX_AUDIO_CLASS 1
+#define CONFIG_USBHOST_MAX_VIDEO_CLASS 1
 #define CONFIG_USBHOST_PSC_PRIO 29
 #define CONFIG_USBHOST_PSC_STACKSIZE 4096
-#define CONFIG_USBHOST_REQUEST_BUFFER_LEN 4096
+#define CONFIG_USBHOST_NET_PRIO 20
+#define CONFIG_USBHOST_NET_STACKSIZE 2048
+#define CONFIG_USBHOST_REQUEST_BUFFER_LEN 2048
 #define CONFIG_USBHOST_CONTROL_TRANSFER_TIMEOUT 500
 #define CONFIG_USBHOST_SERIAL_RX_SIZE 2048
+#define CONFIG_USBHOST_LIBUSB_PRIO 10
+#define CONFIG_USBHOST_LIBUSB_STACKSIZE 2048
 #define RT_LWIP_PBUF_POOL_BUFSIZE 1600
 
 /* Select USB host template, please select class driver first */
 
-#define PKG_TEST_USBH_HID 1
+#define PKG_CHERRYUSB_HOST_TEMPLATE_HID
 /* end of Select USB host template, please select class driver first */
 #define PKG_USING_CHERRYUSB_LATEST_VERSION
 /* end of system packages */
@@ -343,6 +355,10 @@
 /* Kendryte SDK */
 
 /* end of Kendryte SDK */
+
+/* MM32 HAL & SDK Drivers */
+
+/* end of MM32 HAL & SDK Drivers */
 
 /* WCH HAL & SDK Drivers */
 
@@ -372,9 +388,21 @@
 
 /* end of HPMicro SDK */
 
+/* FM33 Drivers */
+
+/* end of FM33 Drivers */
+
 /* FT32 HAL & SDK Drivers */
 
 /* end of FT32 HAL & SDK Drivers */
+
+/* NOVOSNS Drivers */
+
+/* end of NOVOSNS Drivers */
+
+/* N32 Drivers */
+
+/* end of N32 Drivers */
 /* end of HAL & SDK Drivers */
 
 /* sensors drivers */
